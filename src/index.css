@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Background & Surface Colors */
+    --background: 240 6% 10%;
+    --foreground: 240 5% 96%;
+    --surface: 240 5% 12%;
+    --surface-hover: 240 5% 15%;
+    
+    /* Primary Brand Colors */
+    --primary: 225 100% 62%;
+    --primary-foreground: 240 5% 96%;
+    --primary-hover: 225 100% 58%;
+    --primary-glow: 225 100% 75%;
+    
+    /* Secondary Colors */
+    --secondary: 240 5% 18%;
+    --secondary-foreground: 240 5% 90%;
+    --secondary-hover: 240 5% 22%;
+    
+    /* Accent Colors */
+    --accent: 270 95% 75%;
+    --accent-foreground: 240 5% 12%;
+    --accent-glow: 270 95% 85%;
+    
+    /* Success & Status */
+    --success: 142 76% 36%;
+    --success-foreground: 240 5% 96%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 240 5% 12%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 240 5% 96%;
+    
+    /* Neutral Grays */
+    --muted: 240 5% 15%;
+    --muted-foreground: 240 4% 65%;
+    --border: 240 6% 20%;
+    --input: 240 6% 18%;
+    --ring: 225 100% 62%;
+    
+    /* Cards & Surfaces */
+    --card: 240 5% 12%;
+    --card-foreground: 240 5% 90%;
+    --popover: 240 5% 12%;
+    --popover-foreground: 240 5% 90%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    --gradient-surface: linear-gradient(145deg, hsl(var(--surface)), hsl(var(--muted)));
+    --gradient-glow: linear-gradient(135deg, hsl(var(--primary-glow) / 0.2), hsl(var(--accent-glow) / 0.2));
+    
+    /* Shadows & Effects */
+    --shadow-sm: 0 2px 8px hsl(240 6% 8% / 0.3);
+    --shadow-md: 0 8px 25px hsl(240 6% 8% / 0.4);
+    --shadow-lg: 0 25px 50px hsl(240 6% 8% / 0.5);
+    --shadow-glow: 0 0 50px hsl(var(--primary) / 0.3);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    --radius: 0.75rem;
+    
+    /* Sidebar specific */
+    --sidebar-background: 240 5% 10%;
+    --sidebar-foreground: 240 5% 90%;
+    --sidebar-primary: 225 100% 62%;
+    --sidebar-primary-foreground: 240 5% 96%;
+    --sidebar-accent: 240 5% 15%;
+    --sidebar-accent-foreground: 240 5% 85%;
+    --sidebar-border: 240 6% 18%;
+    --sidebar-ring: 225 100% 62%;
+  }
+
+  .light {
+    /* Light mode overrides if needed */
+    --background: 240 10% 98%;
+    --foreground: 240 6% 10%;
+    --surface: 240 10% 96%;
+    --border: 240 6% 90%;
+    --card: 240 10% 98%;
+    --muted: 240 6% 94%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-medium;
+    background: var(--gradient-surface);
+    min-height: 100vh;
+  }
+  
+  /* Glassmorphism utilities */
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  /* Glow effects */
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  /* Smooth transitions */
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary));
+  }
+}
